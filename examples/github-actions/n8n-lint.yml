@@ -1,0 +1,42 @@
+# Copy to .github/workflows/n8n-lint.yml in the repository that holds your exported workflows.
+name: n8n workflow lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  annotate:
+    name: Lint (PR annotations)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Not published to npm yet: install the tarball attached to the GitHub release.
+      - run: npm install --global https://github.com/saizul/n8n-workflow-lint/releases/download/v0.1.0/n8n-workflow-lint-0.1.0.tgz
+      - run: n8n-workflow-lint --format github workflows/
+
+  code-scanning:
+    name: Lint (code scanning)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --global https://github.com/saizul/n8n-workflow-lint/releases/download/v0.1.0/n8n-workflow-lint-0.1.0.tgz
+      - run: n8n-workflow-lint --format sarif --output n8n-lint.sarif workflows/
+        continue-on-error: true
+      - uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: n8n-lint.sarif
+          category: n8n-workflow-lint

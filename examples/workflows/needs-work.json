@@ -1,0 +1,70 @@
+{
+  "name": "Daily report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "days", "triggerAtHour": 7 }] }
+      },
+      "id": "11111111-aaaa-4bbb-8ccc-000000000001",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://reports.example.com/api/daily",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "X-API-Key", "value": "replace-me-with-a-real-looking-key-0000" }]
+        },
+        "options": { "allowUnauthorizedCerts": true }
+      },
+      "id": "11111111-aaaa-4bbb-8ccc-000000000002",
+      "name": "HTTP Request1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\nconsole.log(rows);\nreturn rows;"
+      },
+      "id": "11111111-aaaa-4bbb-8ccc-000000000003",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": { "httpMethod": "POST", "path": "report-now", "options": {} },
+      "id": "11111111-aaaa-4bbb-8ccc-000000000004",
+      "name": "Run report now",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 200],
+      "webhookId": "11111111-aaaa-4bbb-8ccc-000000000005"
+    },
+    {
+      "parameters": {},
+      "id": "11111111-aaaa-4bbb-8ccc-000000000006",
+      "name": "Old step",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [660, 200],
+      "disabled": true
+    }
+  ],
+  "pinData": {
+    "HTTP Request1": [{ "json": { "total": 42 } }]
+  },
+  "connections": {
+    "Schedule Trigger": { "main": [[{ "node": "HTTP Request1", "type": "main", "index": 0 }]] },
+    "HTTP Request1": { "main": [[{ "node": "Code", "type": "main", "index": 0 }]] },
+    "Run report now": { "main": [[{ "node": "HTTP Request1", "type": "main", "index": 0 }]] }
+  },
+  "active": true,
+  "settings": { "executionOrder": "v1" },
+  "id": "Ab1Cd2Ef3Gh4Ij5K",
+  "tags": []
+}

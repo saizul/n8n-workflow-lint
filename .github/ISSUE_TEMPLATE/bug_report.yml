@@ -1,0 +1,52 @@
+name: Bug report
+description: A false positive, a missed problem, a crash or wrong output
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste real API keys, tokens, passwords or customer data from your workflows. Replace them with fake values
+        of the same shape. For security problems in this tool use a private advisory instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: n8n-workflow-lint version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: n8n
+    attributes:
+      label: n8n version the workflow was exported from
+      placeholder: 1.x / 2.x, self-hosted or cloud
+  - type: input
+    id: node
+    attributes:
+      label: Node.js version and OS
+      placeholder: Node 22.12 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options: [false positive, missed problem, crash or exit code, output format, other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the rule id and the command you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal workflow JSON that reproduces it
+      description: Only the nodes needed, with secrets replaced.
+      render: json

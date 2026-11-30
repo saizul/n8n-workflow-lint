@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new rule, option or output format
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this catch or solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed rule or behaviour
+      description: For a new rule, give an id, a default severity and an example of a node that should fail and one that should pass.
+  - type: textarea
+    id: source
+    attributes:
+      label: n8n source or documentation
+      description: Where is the node parameter or export field defined? A link to the n8n repository or docs helps a lot.

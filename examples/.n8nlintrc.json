@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "no-hardcoded-secrets": ["error", { "allow": ["^pk_test_"] }],
+    "http-require-timeout": ["warning", { "max": 60000 }],
+    "no-default-node-names": ["warning", { "ignoreTriggers": true }],
+    "max-nodes": ["warning", { "max": 40 }],
+    "no-active-workflow": "error"
+  },
+  "ignore": ["drafts/**", "**/*.backup.json"],
+  "overrides": [
+    {
+      "files": ["templates/**"],
+      "rules": { "require-error-workflow": "off" }
+    }
+  ]
+}

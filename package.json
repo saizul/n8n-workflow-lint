@@ -1,0 +1,79 @@
+{
+  "name": "n8n-workflow-lint",
+  "version": "0.1.0",
+  "description": "Lint exported n8n workflow JSON before you commit or import it: hardcoded secrets, unauthenticated webhooks, insecure HTTP Request nodes, orphan and disabled nodes, pinned data and more. Pretty, JSON, SARIF and GitHub Actions output.",
+  "keywords": [
+    "n8n",
+    "n8n-workflow",
+    "lint",
+    "linter",
+    "cli",
+    "sarif",
+    "github-actions",
+    "secrets-detection",
+    "workflow-automation",
+    "typescript"
+  ],
+  "author": "Saizul Amin (https://github.com/saizul)",
+  "license": "MIT",
+  "homepage": "https://github.com/saizul/n8n-workflow-lint#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saizul/n8n-workflow-lint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/saizul/n8n-workflow-lint/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "bin": {
+    "n8n-workflow-lint": "dist/esm/bin.js"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/esm",
+    "dist/cjs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-cjs-package.mjs",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:dist": "node scripts/smoke-dist.cjs && node scripts/smoke-dist.mjs",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build && npm run test:dist",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "@vitest/coverage-v8": "^4.1.12",
+    "eslint": "^10.16.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  }
+}

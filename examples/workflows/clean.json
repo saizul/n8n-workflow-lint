@@ -1,0 +1,80 @@
+{
+  "name": "Sync new leads to CRM",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "5b0f6c1e-2d0a-4c55-9a8e-0f3e8c1b7a01",
+      "name": "Receive lead",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "0c5f1d2e-8a3b-4e6f-9d7c-1a2b3c4d5e6f",
+      "credentials": {
+        "httpHeaderAuth": { "id": "h1Xb2Yc3Zd4We5Vf", "name": "Lead form header" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map((item) => ({ json: { email: item.json.email.toLowerCase() } }));"
+      },
+      "id": "a7c2e9d4-1f3b-4a8e-b6d5-2c9f0e1a3b02",
+      "name": "Normalise email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://crm.example.com/api/leads",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [{ "name": "Authorization", "value": "=Bearer {{ $env.CRM_TOKEN }}" }]
+        },
+        "options": { "timeout": 10000 }
+      },
+      "id": "c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e03",
+      "name": "Create CRM lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "content": "## Lead sync\nCalled by the website form.",
+        "height": 200,
+        "width": 300
+      },
+      "id": "d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f04",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [0, -240]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receive lead": {
+      "main": [[{ "node": "Normalise email", "type": "main", "index": 0 }]]
+    },
+    "Normalise email": {
+      "main": [[{ "node": "Create CRM lead", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "Kq3Lm8Np2Rs7Tu1V"
+  },
+  "versionId": "e5f6a7b8-c9d0-4e1f-8a2b-3c4d5e6f7a05",
+  "meta": { "templateCredsSetupCompleted": true, "instanceId": "0000000000000000000000000000000000000000000000000000000000000000" },
+  "id": "Wf9Xy8Zw7Vu6Ts5R",
+  "tags": []
+}
